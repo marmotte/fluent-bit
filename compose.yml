@@ -1,0 +1,14 @@
+services:
+  fluent-bit:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: marmotte/fluent-bit:latest
+    container_name: fluent-bit
+    volumes:
+      - ./fluent-bit.conf:/etc/fluent-bit/fluent-bit.conf:ro
+      - ./logs:/logs
+    ports:
+      - "24224:24224"
+      - "24224:24224/udp"
+      - "2020:2020"
